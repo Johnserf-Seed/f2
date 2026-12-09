@@ -96,6 +96,7 @@ async def get_content_length(
         optimized_headers.update(headers)
 
     async with httpx.AsyncClient(
+        headers=optimized_headers,
         timeout=timeout_config,
         transport=transport,
         mounts=mounts,
