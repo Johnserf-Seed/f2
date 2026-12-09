@@ -126,3 +126,69 @@ async def test_cdn_access_denied_gives_a_hint(monkeypatch, caplog):
 
     assert "v16-webapp-prime.us.tiktok.com" in caplog.text
     assert "Access Denied" in caplog.text
+
+
+async def test_get_content_length_passes_merged_headers_to_client(created):
+    custom_headers = {
+        "User-Agent": "ua-test",
+        "Referer": "https://www.tiktok.com/",
+        "Cookie": "tt_chain_token=abc",
+        "Cache-Control": "max-age=0",
+    }
+
+    assert (
+        await get_content_length("https://a.example/1.mp4", headers=custom_headers)
+        == 123
+    )
+    sent_headers = created[0]["headers"]
+    assert sent_headers["Accept"] == "*/*"
+    assert sent_headers["Accept-Encoding"] == "identity;q=1, *;q=0"
+    assert (
+        sent_headers["Accept-Language"]
+        == "zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6"
+    )
+    assert sent_headers["User-Agent"] == "ua-test"
+    assert sent_headers["Referer"] == "https://www.tiktok.com/"
+    assert sent_headers["Cookie"] == "tt_chain_token=abc"
+    assert sent_headers["Cache-Control"] == "max-age=0"
+
+
+async def test_get_content_length_sends_headers_on_head_and_stream_fallback(
+    monkeypatch,
+):
+    seen_requests = []
+
+    def handler(request):
+        seen_requests.append((request.method, dict(request.headers)))
+        if request.method == "HEAD":
+            return httpx.Response(403, text="Forbidden")
+        return httpx.Response(
+            200,
+            headers={"Content-Length": "456"},
+            content=b"x" * 16,
+        )
+
+    real_client = httpx.AsyncClient
+
+    def mocked_client(**kwargs):
+        kwargs.pop("transport", None)
+        kwargs.pop("mounts", None)
+        return real_client(transport=httpx.MockTransport(handler), **kwargs)
+
+    monkeypatch.setattr("f2.utils.http.utils.httpx.AsyncClient", mocked_client)
+
+    length = await get_content_length(
+        "https://v16-webapp-prime.us.tiktok.com/video.mp4",
+        headers={
+            "User-Agent": "ua-test",
+            "Referer": "https://www.tiktok.com/",
+            "Cookie": "tt_chain_token=abc",
+        },
+    )
+
+    assert length == 456
+    assert [method for method, _ in seen_requests] == ["HEAD", "GET"]
+    for _method, headers in seen_requests:
+        assert headers.get("cookie") == "tt_chain_token=abc"
+        assert headers.get("referer") == "https://www.tiktok.com/"
+        assert headers.get("user-agent") == "ua-test"
