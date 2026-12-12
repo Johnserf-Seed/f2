@@ -511,7 +511,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户：{0} 发布的作品").format(sec_user_id))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -522,7 +524,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -559,7 +561,7 @@ class DouyinHandler:
                 # 更新已经处理的作品数量 (Update the number of videos processed)
                 videos_collected += len(video.aweme_id)
             else:
-                logger.info(_("第 {0} 页没有找到作品").format(max_cursor))
+                logger.info(_("第 {0} 页没有找到作品").format(page_num))
 
             # 最后一页之后不再请求；游标没有前进时再请求只会得到同一页（此前空页面会不间断地重复请求）
             if not video.has_more:
@@ -666,7 +668,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户：{0} 点赞的作品").format(sec_user_id))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -677,7 +681,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -714,7 +718,7 @@ class DouyinHandler:
                 # 更新已经处理的作品数量 (Update the number of videos processed)
                 videos_collected += len(like.aweme_id)
             else:
-                logger.info(_("第 {0} 页没有找到作品").format(max_cursor))
+                logger.info(_("第 {0} 页没有找到作品").format(page_num))
 
             # 最后一页之后不再请求；游标没有前进时再请求只会得到同一页（此前空页面会不间断地重复请求）
             if not like.has_more:
@@ -815,7 +819,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户收藏的音乐作品"))
 
+        page_num = 0
         while music_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - music_collected)
 
             logger.debug(
@@ -826,7 +832,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -946,7 +952,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户收藏的作品"))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -957,7 +965,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(str(max_cursor)[:13])
+                        page_num, timestamp_2_str(str(max_cursor)[:13])
                     )
                 )
             )
@@ -1158,7 +1166,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户收藏夹"))
 
+        page_num = 0
         while collected < max_counts:
+            page_num += 1
             logger.debug(
                 _("当前请求的max_cursor：{0}， max_counts：{1}").format(
                     max_cursor, max_counts
@@ -1167,7 +1177,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -1228,7 +1238,9 @@ class DouyinHandler:
 
         logger.info(_("处理收藏夹：{0} 的作品").format(collects_id))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -1239,7 +1251,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -1273,7 +1285,7 @@ class DouyinHandler:
 
                     yield video
                 else:
-                    logger.info(_("{0} 页没有找到作品").format(max_cursor))
+                    logger.info(_("{0} 页没有找到作品").format(page_num))
 
                     if not video.has_more:
                         break
@@ -1402,7 +1414,9 @@ class DouyinHandler:
 
         logger.info(_("处理合集: {0} 的作品").format(mix_id))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -1413,7 +1427,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -1733,7 +1747,9 @@ class DouyinHandler:
 
         logger.info(_("处理用户: {0} feed的作品").format(sec_user_id))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -1744,7 +1760,7 @@ class DouyinHandler:
             rich_console.print(
                 Rule(
                     _("处理第 {0} 页 ({1})").format(
-                        max_cursor, timestamp_2_str(max_cursor)
+                        page_num, timestamp_2_str(max_cursor)
                     )
                 )
             )
@@ -1773,7 +1789,7 @@ class DouyinHandler:
                 # 更新已经处理的作品数量 (Update the number of videos processed)
                 videos_collected += len(feed.aweme_id)
             else:
-                logger.info(_("第 {0} 页没有找到作品").format(max_cursor))
+                logger.info(_("第 {0} 页没有找到作品").format(page_num))
 
             # 最后一页之后不再请求；游标没有前进时再请求只会得到同一页（此前空页面会不间断地重复请求）
             if not feed.has_more:
@@ -2011,11 +2027,13 @@ class DouyinHandler:
 
         logger.info(_("处理好友作品"))
 
+        page_num = 0
         while videos_collected < max_counts:
+            page_num += 1
 
             logger.debug(_("最大数量：{0} 个").format(max_counts))
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with DouyinCrawler(self.kwargs) as crawler:
@@ -2053,7 +2071,7 @@ class DouyinHandler:
                 # 更新已经处理的作品数量 (Update the number of videos processed)
                 videos_collected += len(friend.aweme_id)
             else:
-                logger.info(_("第 {0} 页没有找到作品").format(cursor))
+                logger.info(_("第 {0} 页没有找到作品").format(page_num))
 
             # 本页没有作品时也翻到下一页；游标没有前进时视为结束，避免反复请求同一页
             if not friend.has_more or (
@@ -2771,7 +2789,9 @@ class DouyinHandler:
 
         logger.info(_("处理作品: {0} 的评论").format(aweme_id))
 
+        page_num = 0
         while comments_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - comments_collected)
 
             logger.debug(
@@ -2780,7 +2800,7 @@ class DouyinHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with DouyinCrawler(self.kwargs) as crawler:
@@ -2852,7 +2872,9 @@ class DouyinHandler:
 
         logger.info(_("处理作品: {0} 评论: {1} 的回复").format(aweme_id, comment_id))
 
+        page_num = 0
         while reply_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - reply_collected)
 
             logger.debug(
@@ -2861,7 +2883,7 @@ class DouyinHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with DouyinCrawler(self.kwargs) as crawler:
@@ -2938,7 +2960,9 @@ class DouyinHandler:
 
         logger.info(_("搜索用户: {0} 的关键词: {1} 的作品").format(user_id, keyword))
 
+        page_num = 0
         while posts_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - posts_collected)
 
             logger.debug(
@@ -2946,7 +2970,7 @@ class DouyinHandler:
                     max_counts, current_request_size
                 )
             )
-            rich_console.print(Rule(_("处理第 {0} 页").format(offset)))
+            rich_console.print(Rule(_("处理第 {0} 页").format(page_num)))
 
             async with DouyinCrawler(self.kwargs) as crawler:
                 params = HomePostSearch(

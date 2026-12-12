@@ -329,7 +329,9 @@ class TwitterHandler:
 
         logger.info(_("开始爬取用户：{0} 发布的推文").format(userId))
 
+        page_num = 0
         while tweets_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - tweets_collected)
 
             logger.debug(
@@ -337,9 +339,8 @@ class TwitterHandler:
                     max_counts, current_request_size
                 )
             )
-            logger.info(
-                _("开始爬取第 {0} 页").format("1" if max_cursor == "" else max_cursor)
-            )
+            logger.info(_("开始爬取第 {0} 页").format(page_num))
+            logger.debug(_("当前请求的max_cursor：{0}").format(max_cursor))
 
             async with TwitterCrawler(self.kwargs) as crawler:
                 params = PostTweetEncode(
@@ -460,7 +461,9 @@ class TwitterHandler:
 
         logger.info(_("开始爬取用户：{0} 喜欢的推文").format(userId))
 
+        page_num = 0
         while tweets_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - tweets_collected)
 
             logger.debug(
@@ -468,9 +471,8 @@ class TwitterHandler:
                     max_counts, current_request_size
                 )
             )
-            logger.info(
-                _("开始爬取第 {0} 页").format("1" if max_cursor == "" else max_cursor)
-            )
+            logger.info(_("开始爬取第 {0} 页").format(page_num))
+            logger.debug(_("当前请求的max_cursor：{0}").format(max_cursor))
 
             async with TwitterCrawler(self.kwargs) as crawler:
                 params = LikeTweetEncode(
@@ -591,7 +593,9 @@ class TwitterHandler:
 
         logger.info(_("开始爬取收藏的推文"))
 
+        page_num = 0
         while tweets_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - tweets_collected)
 
             logger.debug(
@@ -599,9 +603,8 @@ class TwitterHandler:
                     max_counts, current_request_size
                 )
             )
-            logger.info(
-                _("开始爬取第 {0} 页").format("1" if max_cursor == "" else max_cursor)
-            )
+            logger.info(_("开始爬取第 {0} 页").format(page_num))
+            logger.debug(_("当前请求的max_cursor：{0}").format(max_cursor))
 
             async with TwitterCrawler(self.kwargs) as crawler:
                 params = BookmarkTweetEncode(
