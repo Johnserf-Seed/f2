@@ -115,9 +115,23 @@ async def test_mixed_media_downloads_photos_and_video(downloads, tmp_path):
     await download(PostTweetFilter(page)._to_list(), tmp_path)
 
     assert downloads == [
-        ("1_image_1.jpg", "https://pbs.twimg.com/media/a.jpg?format=jpg&name=large"),
-        ("1_image_2.jpg", "https://pbs.twimg.com/media/b.jpg?format=jpg&name=large"),
+        ("1_image_1.jpg", "https://pbs.twimg.com/media/a.jpg?format=jpg&name=orig"),
+        ("1_image_2.jpg", "https://pbs.twimg.com/media/b.jpg?format=jpg&name=orig"),
         ("1_video.mp4", "https://v/v-720.mp4"),
+    ]
+
+
+async def test_png_photo_preserves_png_format_with_orig_name(downloads, tmp_path):
+    png_media = {
+        "type": "photo",
+        "media_url_https": "https://pbs.twimg.com/media/p.png",
+    }
+    page = timeline(tweet("5", png_media))
+
+    await download(PostTweetFilter(page)._to_list(), tmp_path)
+
+    assert downloads == [
+        ("5_image_1.png", "https://pbs.twimg.com/media/p.png?format=png&name=orig"),
     ]
 
 

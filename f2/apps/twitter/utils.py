@@ -11,7 +11,7 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Tuple, Union
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse, urlsplit, urlunsplit
 
 import httpx
 
@@ -587,6 +587,34 @@ def best_mp4_url(variants: Any) -> Optional[str]:
     """返回码率最高的 MP4 链接，没有 MP4 时返回 None"""
     urls = sort_mp4_urls(variants)
     return urls[-1] if urls else None
+
+
+_IMAGE_EXT_FORMATS = {
+    ".jpg": ("jpg", ".jpg"),
+    ".jpeg": ("jpg", ".jpg"),
+    ".png": ("png", ".png"),
+    ".webp": ("webp", ".webp"),
+}
+
+
+def orig_image_target(image_url: str) -> Tuple[str, str]:
+    """Return ``(download_url, file_suffix)`` requesting ``name=orig`` while preserving format."""
+    parts = urlsplit(image_url)
+    ext = Path(parts.path).suffix.lower()
+    inferred_fmt, default_suffix = _IMAGE_EXT_FORMATS.get(ext, ("jpg", ".jpg"))
+
+    params = dict(parse_qsl(parts.query, keep_blank_values=True))
+    fmt = (params.get("format") or inferred_fmt).strip().lower()
+    if fmt == "jpeg":
+        fmt = "jpg"
+    params["format"] = fmt
+    params["name"] = "orig"
+
+    suffix = f".{fmt}" if fmt in ("jpg", "png", "webp") else default_suffix
+    upgraded = urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment)
+    )
+    return upgraded, suffix
 
 
 # 视频与动图的媒体类型，动图（GIF）在接口中也是 MP4 视频
