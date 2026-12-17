@@ -6,7 +6,11 @@ from typing import Any, List, Optional, Union
 from rich.live import Live
 from rich.rule import Rule
 
-from f2.apps.twitter.utils import VIDEO_MEDIA_TYPES, format_file_name
+from f2.apps.twitter.utils import (
+    VIDEO_MEDIA_TYPES,
+    format_file_name,
+    orig_image_target,
+)
 from f2.cli.cli_console import RichConsoleManager
 from f2.dl.base_downloader import BaseDownloader
 from f2.exceptions.conf_exceptions import ConfError
@@ -180,12 +184,13 @@ class TwitterDownloader(BaseDownloader):
                     )
                 )
                 continue
+            download_url, suffix = orig_image_target(image_url)
             await self.initiate_download(
                 _("图片"),
-                f"{image_url}?format=jpg&name=large",
+                download_url,
                 self.base_path,
                 f"{name}_image_{i}",
-                ".jpg",
+                suffix,
             )
 
     async def download_desc(self):
