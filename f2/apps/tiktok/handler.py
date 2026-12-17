@@ -420,8 +420,10 @@ class TiktokHandler:
         logger.info(_("处理用户：{0} 发布的作品").format(secUid))
 
         empty_pages = 0
+        page_num = 0
 
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -430,7 +432,7 @@ class TiktokHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with TiktokCrawler(self.kwargs) as crawler:
@@ -446,7 +448,7 @@ class TiktokHandler:
                 video = UserPostFilter(response)
 
             if not video.has_aweme:
-                logger.info(_("第 {0} 页没有找到作品").format(cursor))
+                logger.info(_("第 {0} 页没有找到作品").format(page_num))
                 # 接口一直返回带新游标、hasMore 为真的空页面时，此前会不间断地无限请求
                 empty_pages += 1
                 if empty_pages >= MAX_EMPTY_PAGES:
@@ -572,8 +574,10 @@ class TiktokHandler:
         logger.info(_("处理用户：{0} 点赞的作品").format(secUid))
 
         empty_pages = 0
+        page_num = 0
 
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -582,7 +586,7 @@ class TiktokHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with TiktokCrawler(self.kwargs) as crawler:
@@ -612,7 +616,7 @@ class TiktokHandler:
                     break
 
             else:
-                logger.debug(_("第 {0} 页没有找到作品").format(cursor))
+                logger.debug(_("第 {0} 页没有找到作品").format(page_num))
 
                 # 列表没有公开等情况下接口一直返回带新游标、hasMore 为真的空页面，此前会无限请求
                 empty_pages += 1
@@ -718,8 +722,10 @@ class TiktokHandler:
         logger.info(_("处理用户：{0} 收藏的作品").format(secUid))
 
         empty_pages = 0
+        page_num = 0
 
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -728,7 +734,7 @@ class TiktokHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with TiktokCrawler(self.kwargs) as crawler:
@@ -759,7 +765,7 @@ class TiktokHandler:
                     break
 
             else:
-                logger.debug(_("第 {0} 页没有找到作品").format(cursor))
+                logger.debug(_("第 {0} 页没有找到作品").format(page_num))
 
                 # 列表没有公开等情况下接口一直返回带新游标、hasMore 为真的空页面，此前会无限请求
                 empty_pages += 1
@@ -972,8 +978,10 @@ class TiktokHandler:
         logger.info(_("处理合集: {0} 的作品").format(mixId))
 
         empty_pages = 0
+        page_num = 0
 
         while videos_collected < max_counts:
+            page_num += 1
             current_request_size = min(page_counts, max_counts - videos_collected)
 
             logger.debug(
@@ -982,7 +990,7 @@ class TiktokHandler:
                 )
             )
             rich_console.print(
-                Rule(_("处理第 {0} 页 ({1})").format(cursor, timestamp_2_str(cursor)))
+                Rule(_("处理第 {0} 页 ({1})").format(page_num, timestamp_2_str(cursor)))
             )
 
             async with TiktokCrawler(self.kwargs) as crawler:
@@ -1012,7 +1020,7 @@ class TiktokHandler:
                     break
 
             else:
-                logger.debug(_("第 {0} 页没有找到作品").format(cursor))
+                logger.debug(_("第 {0} 页没有找到作品").format(page_num))
 
                 # 列表没有公开等情况下接口一直返回带新游标、hasMore 为真的空页面，此前会无限请求
                 empty_pages += 1
